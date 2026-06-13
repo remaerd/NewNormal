@@ -32,59 +32,19 @@ const headlineSets = [
   // Simplified Chinese
   [
     "新常态日",
-    "人工智能生成创作对",
-    "影视与广告产业的影响，2026",
+    "生成式人工智能 [AIGC]",
+    "对影视与广告产业的影响，二〇二六",
     "Pervasive Media Studio / Watershed",
-    "2026年7月16日"
+    "2026.7.16"
   ],
   // Traditional Chinese
   [
     "新常態日",
-    "生成式人工智慧對",
-    "電影、電視與廣告產業的影響，2026",
+    "生成式人工智能 [AIGC]",
+    "對電影、電視與廣告產業的影響，二〇二六",
     "Pervasive Media Studio / Watershed",
-    "2026年7月16日"
-  ],
-  // Japanese
-  [
-    "ニューノーマルな日",
-    "生成AIが映画、テレビ、",
-    "広告業界に与える影響、2026",
-    "Pervasive Media Studio / Watershed",
-    "2026年7月16日"
-  ],
-  // Korean
-  [
-    "뉴 노멀 데이",
-    "생성형 AI가 영화, TV 및 광고",
-    "산업에 미치는 영향, 2026",
-    "Pervasive Media Studio / Watershed",
-    "2026년 7월 16일"
-  ],
-  // French
-  [
-    "Jour de Nouvelle Normalité",
-    "L'impact de l'IA générative sur l'industrie",
-    "du cinéma, de la télévision et de la publicité, 2026",
-    "Pervasive Media Studio / Watershed",
-    "16 juillet 2026"
-  ],
-  // German
-  [
-    "Tag der Neuen Normalität",
-    "Die Auswirkungen generativer KI auf die",
-    "Film-, TV- und Werbeindustrie, 2026",
-    "Pervasive Media Studio / Watershed",
-    "16. Juli 2026"
-  ],
-  // Spanish
-  [
-    "Día de Nueva Normalidad",
-    "El impacto de la IA generativa en la industria",
-    "del cine, televisión y publicidad, 2026",
-    "Pervasive Media Studio / Watershed",
-    "16 de julio de 2026"
-  ],
+    "2026.7.16"
+  ]
 ];
 
 let rows = [];
