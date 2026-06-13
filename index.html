@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Normal Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;700&family=Noto+Sans+SC:wght@200;700&family=Noto+Sans+TC:wght@200;700&family=Noto+Sans+KR:wght@200;700&family=Noto+Sans+JP:wght@200;700&family=Noto+Sans+Thai:wght@200;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <div id="ui-container">
+      <div class="footer-content">
+        <button id="calendar-btn" onclick="downloadICS()">Add to Calendar</button>
+        <div class="credits">
+          <span><a href="https://www.zhengxingzhi.com" target="_blank">Xingzhi [GiGI] ZHENG</a></span>
+          <span><a href="https://www.watershed.co.uk/studio/" target="_blank">Pervasive Media Studio</a>, <a href="https://www.uwe.ac.uk/research/centres-and-groups/ct-lab" target="_blank">Creative Technologies Lab</a></span>
+        </div>
+      </div>
+    </div>
+    <script src="sketch.js"></script>
+    <script>
+      function downloadICS() {
+        const event = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//New Normal Day//EN",
+          "BEGIN:VEVENT",
+          "UID:" + new Date().getTime() + "@newnormalday",
+          "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + "Z",
+          "DTSTART:20260716T120000Z",
+          "DTEND:20260716T150000Z",
+          "SUMMARY:New Normal Day - The Impact of Generative AI to the Film, TV and Advertisement Industry in China, 2026",
+          "LOCATION:Pervasive Media Studio\\, Watershed\\, 1 Canon's Rd\\, Bristol BS1 5TX\\, UK",
+          "DESCRIPTION:Organiser: Xingzhi [GiGI] ZHENG\\nSupporter: Pervasive Media Studio\\, Creative Technologies Lab",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([event], { type: 'text/calendar;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.setAttribute('download', 'new-normal-day.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    </script>
+  </body>
+</html>
