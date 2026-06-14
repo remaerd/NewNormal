@@ -119,3 +119,22 @@ canvas {
   }
 }
 
+:fullscreen #calendar-btn {
+  display: none;
+}
+:fullscreen .credits {
+  margin: auto auto auto 0;
+}
+:fullscreen .supporter-credit {
+  margin: auto;
+}
+
+:-webkit-full-screen #calendar-btn {
+  display: none;
+}
+:-webkit-full-screen .credits {
+  margin: auto auto auto 0;
+}
+:-webkit-full-screen .supporter-credit {
+  margin: auto;
+}
