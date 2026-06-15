@@ -22,26 +22,18 @@ const newWords = {
 
 const headlineSets = [
   // English
-  [
+  [ 
     "New Normal Day",
-    "The Impact of Generative AI to the",
-    "Film, TV & Advertising Industry, 2026",
+    "How Artificial Intelligence is reforming ",
+    "Film & TV industries in China, 2026",
     "Pervasive Media Studio / Watershed",
     "16th July, 2026"
-  ],
-  // Simplified Chinese
-  [
-    "新常态日",
-    "生成式人工智能 [AIGC]",
-    "对影视与广告产业的影响，二〇二六",
-    "Pervasive Media Studio / Watershed",
-    "2026.7.16"
   ],
   // Traditional Chinese
   [
     "新常態日",
-    "生成式人工智能 [AIGC]",
-    "對電影、電視與廣告產業的影響，二〇二六",
+    "生成式人工智能 [AIGC] 在中國",
+    "對電影、電視產業的影響，二〇二六",
     "Pervasive Media Studio / Watershed",
     "2026.7.16"
   ]

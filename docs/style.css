@@ -52,7 +52,12 @@ canvas {
   pointer-events: auto;
 }
 
-#calendar-btn {
+.buttons-row {
+  display: flex;
+  gap: 12px;
+}
+
+#info-btn, #calendar-btn {
   background-color: #000000;
   color: #ffffff;
   border: none;
@@ -66,13 +71,13 @@ canvas {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-#calendar-btn:hover {
+#info-btn:hover, #calendar-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
   background-color: #1a1a1a;
 }
 
-#calendar-btn:active {
+#info-btn:active, #calendar-btn:active {
   transform: translateY(0);
 }
 
@@ -106,9 +111,12 @@ canvas {
     padding: 20px;
     gap: 15px;
   }
-  #calendar-btn {
+  #info-btn, #calendar-btn {
     padding: 12px 24px;
     font-size: 1rem;
+    flex: 1;
+  }
+  .buttons-row {
     width: 100%;
   }
   .credits {
@@ -119,7 +127,7 @@ canvas {
   }
 }
 
-:fullscreen #calendar-btn {
+:fullscreen .buttons-row {
   display: none;
 }
 :fullscreen .credits {
@@ -129,7 +137,7 @@ canvas {
   margin: auto;
 }
 
-:-webkit-full-screen #calendar-btn {
+:-webkit-full-screen .buttons-row {
   display: none;
 }
 :-webkit-full-screen .credits {
@@ -137,4 +145,83 @@ canvas {
 }
 :-webkit-full-screen .supporter-credit {
   margin: auto;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  background-color: #fdfdfd;
+  padding: 40px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  line-height: 1.6;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+.modal-content p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  color: #222;
+}
+
+.modal-content .schedule {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.modal-content .schedule li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.modal-content .schedule li:last-child {
+  margin-bottom: 0;
+}
+
+.close-btn {
+  color: #999;
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #000;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 25px;
+  }
 }

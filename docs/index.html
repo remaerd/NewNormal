@@ -16,7 +16,10 @@
   <body>
     <div id="ui-container">
       <div class="footer-content">
-        <button id="calendar-btn" onclick="downloadICS()">Add to Calendar</button>
+        <div class="buttons-row">
+          <button id="info-btn" onclick="openModal()">About the Event</button>
+          <button id="calendar-btn" onclick="downloadICS()">Add to Calendar</button>
+        </div>
         <div class="credits">
           <span class="name-credit"><a href="https://www.zhengxingzhi.com" target="_blank">Xingzhi [GiGI] ZHENG</a></span>
           <span class="supporter-credit"><a href="https://www.watershed.co.uk/studio/" target="_blank">Pervasive Media Studio</a>, <a href="https://www.uwe.ac.uk/research/centres-and-groups/ct-lab" target="_blank">Creative Technologies Lab</a></span>
@@ -37,7 +40,7 @@
           "DTEND:20260716T150000Z",
           "SUMMARY:New Normal Day - The Impact of Generative AI to the Film, TV and Advertisement Industry in China, 2026",
           "LOCATION:Pervasive Media Studio\\, Watershed\\, 1 Canon's Rd\\, Bristol BS1 5TX\\, UK",
-          "DESCRIPTION:Art and Science have always been the two pillars of human history.  While science constantly evolves and reshapes our society. Through time, humanities have demonstrated remarkable strength. However, the process of transformation still causes a lot of pain for us to adapt and survive in the new norms.\\n\\nWith the rapid rise of artificial intelligence, employees across sectors, from translators, developers, solicitors, artists, have found their work quickly replaced by AI. While companies could provide services at lower production costs by replacing human workforce with machines. However, machines themselves do not rely on consuming products/services beyond computing power. What would be the most idealistic and sustainable future for humanities to survive in the age of Artificial Intelligence? This remains to be answered by the “New Normal Day” Workshop. \\n\\n13:00 - 13:20   Refreshment and Open Access\\n13:20 - 13:30   Welcome talk\\n13:30 - 14:30   (±3) Co-Creation Initiators Talks \\n14:30 - 16:30   Co-Creation Workshop*\\n16:30 - 17:00   Focus Group Presentation\\n\\n* This opt-in co-creation workshop uses generative AI to create audio-visual content.  Participants might also be asked to complete an interview during the session. If you’re uncomfortable, feel free to opt out of the design workshop and/or interview.",
+          "DESCRIPTION:Throughout history\\, we’ve invented radio\\, TV\\, the internet\\, and now artificial intelligence to “make the world a better place”. In 2026\\, while the Chinese government invested heavily in Generative AI at the national level\\, leading to a surge in resources for AI video creation. This has had a profound impact on the industry; thousands are losing or changing jobs\\, and graduating students are having difficulties to secure junior positions. As students\\, practitioners\\, and teachers\\, what can we learn from these phenomena\\, and how should we deal with these phenomena that have already occurred? This question remains to be answered by this Knowledge Exchange Workshop.\\n\\nSupported by the Pervasive Media Studio & Creative Technologies Lab. Xingzhi [GiGi] Zheng (Lecturer in Digital Media) & Wing Lam (Student of BSc Digital Media) will deliver the Knowledge Exchange workshop of “The New Normal Day” on the 16th July\\, 2026\\, in the Watershed. We invite students\\, academics\\, industry\\, and community members to join us. Participants are invited to explore the use of Generative AI in our professional practices. Through Co-Creation Workshop and One-To-One Interview.\\n\\n13:00 - 13:20 / Refreshment and Open Access\\n13:20 - 13:30 / Welcome talk\\n13:30 - 14:30 / (±3) Co-Creation Initiators Talks \\n14:30 - 16:30 / Co-Creation Workshop (Explore Gen AI Production Workflow / One-to-one Interview)\\n16:30 - 17:00 / Focus Group Presentation\\n\\nWe are looking forward to meeting you soon in the Pervasive Media Studio\\, 16th of July\\, 2026!",
           "END:VEVENT",
           "END:VCALENDAR"
         ].join("\r\n");
@@ -49,6 +52,37 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+      }
+    </script>
+    </script>
+    <div id="info-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2>The New Normal Day</h2>
+        <p>Throughout history, we’ve invented radio, TV, the internet, and now artificial intelligence to “make the world a better place”. In 2026, while the Chinese government invested heavily in Generative AI at the national level, leading to a surge in resources for AI video creation. This has had a profound impact on the industry; thousands are losing or changing jobs, and graduating students are having difficulties to secure junior positions. As students, practitioners, and teachers, what can we learn from these phenomena, and how should we deal with these phenomena that have already occurred? This question remains to be answered by this Knowledge Exchange Workshop.</p>
+        <p>Supported by the Pervasive Media Studio & Creative Technologies Lab. Xingzhi [GiGi] Zheng (Lecturer in Digital Media) & Wing Lam (Student of BSc Digital Media) will deliver the Knowledge Exchange workshop of “The New Normal Day” on the 16th July, 2026, in the Watershed. We invite students, academics, industry, and community members to join us. Participants are invited to explore the use of Generative AI in our professional practices. Through Co-Creation Workshop and One-To-One Interview.</p>
+        <ul class="schedule">
+          <li><strong>13:00 - 13:20</strong> / Refreshment and Open Access</li>
+          <li><strong>13:20 - 13:30</strong> / Welcome talk</li>
+          <li><strong>13:30 - 14:30</strong> / (±3) Co-Creation Initiators Talks</li>
+          <li><strong>14:30 - 16:30</strong> / Co-Creation Workshop (Explore Gen AI Production Workflow / One-to-one Interview)</li>
+          <li><strong>16:30 - 17:00</strong> / Focus Group Presentation</li>
+        </ul>
+        <p>We are looking forward to meeting you soon in the Pervasive Media Studio, 16th of July, 2026!</p>
+      </div>
+    </div>
+    <script>
+      function openModal() {
+        document.getElementById('info-modal').style.display = "flex";
+      }
+      function closeModal() {
+        document.getElementById('info-modal').style.display = "none";
+      }
+      window.onclick = function(event) {
+        let modal = document.getElementById('info-modal');
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
       }
     </script>
   </body>
