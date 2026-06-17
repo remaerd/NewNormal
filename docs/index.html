@@ -18,7 +18,7 @@
       <div class="footer-content">
         <div class="buttons-row">
           <button id="info-btn" onclick="openModal()">About the Event</button>
-          <button id="calendar-btn" onclick="downloadICS()">Add to Calendar</button>
+          <a href="https://www.eventbrite.com/e/new-normal-day-tickets-1992039413510?aff=oddtdtcreator" target="_blank"><button id="calendar-btn">Add to Calendar</button></a>
         </div>
         <div class="credits">
           <span class="name-credit"><a href="https://www.zhengxingzhi.com" target="_blank">Xingzhi [GiGI] ZHENG</a></span>
@@ -27,33 +27,6 @@
       </div>
     </div>
     <script src="sketch.js"></script>
-    <script>
-      function downloadICS() {
-        const event = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//New Normal Day//EN",
-          "BEGIN:VEVENT",
-          "UID:" + new Date().getTime() + "@newnormalday",
-          "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + "Z",
-          "DTSTART:20260716T120000Z",
-          "DTEND:20260716T150000Z",
-          "SUMMARY:New Normal Day - The Impact of Generative AI to the Film, TV and Advertisement Industry in China, 2026",
-          "LOCATION:Pervasive Media Studio\\, Watershed\\, 1 Canon's Rd\\, Bristol BS1 5TX\\, UK",
-          "DESCRIPTION:Throughout history\\, we’ve invented radio\\, TV\\, the internet\\, and now artificial intelligence to “make the world a better place”. In 2026\\, while the Chinese government invested heavily in Generative AI at the national level\\, leading to a surge in resources for AI video creation. This has had a profound impact on the industry; thousands are losing or changing jobs\\, and graduating students are having difficulties to secure junior positions. As students\\, practitioners\\, and teachers\\, what can we learn from these phenomena\\, and how should we deal with these phenomena that have already occurred? This question remains to be answered by this Knowledge Exchange Workshop.\\n\\nSupported by the Pervasive Media Studio & Creative Technologies Lab. Xingzhi [GiGi] Zheng (Lecturer in Digital Media) & Wing Lam (Student of BSc Digital Media) will deliver the Knowledge Exchange workshop of “The New Normal Day” on the 16th July\\, 2026\\, in the Watershed. We invite students\\, academics\\, industry\\, and community members to join us. Participants are invited to explore the use of Generative AI in our professional practices. Through Co-Creation Workshop and One-To-One Interview.\\n\\n13:00 - 13:20 / Refreshment and Open Access\\n13:20 - 13:30 / Welcome talk\\n13:30 - 14:30 / (±3) Co-Creation Initiators Talks \\n14:30 - 16:30 / Co-Creation Workshop (Explore Gen AI Production Workflow / One-to-one Interview)\\n16:30 - 17:00 / Focus Group Presentation\\n\\nTo participate in the Co-Creation Workshop, we strongly recommend to bring your own laptop. Hot Seat with displays are available in the Studio.\\n\\nWe are looking forward to meeting you soon in the Pervasive Media Studio\\, 16th of July\\, 2026!",
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([event], { type: 'text/calendar;charset=utf-8' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.setAttribute('download', 'new-normal-day.ics');
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
-    </script>
     </script>
     <div id="info-modal" class="modal">
       <div class="modal-content">
