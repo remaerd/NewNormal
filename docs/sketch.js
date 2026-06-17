@@ -227,6 +227,16 @@ function buildHeadlineStream(text, size) {
 }
 
 function ensureStreams(rowList) {
+  // To prevent too many stars on initial load, we only assign stars to 4 random rows
+  const langRowsWithoutStream = rowList.filter(r => r.type === "lang" && !r.stream);
+  let starRows = new Set();
+  
+  if (langRowsWithoutStream.length > 0) {
+    const shuffled = [...langRowsWithoutStream];
+    shuffleArray(shuffled);
+    starRows = new Set(shuffled.slice(0, 4));
+  }
+
   for (const row of rowList) {
     if (row.type === "headline" && !row.fillStream) {
       const res = buildHeadlineStream(row.headlineText, row.size);
@@ -237,7 +247,8 @@ function ensureStreams(rowList) {
       row.leftFillStream = res.leftFillStream;
       row.leftFillStreamW = res.leftFillStreamW;
     } else if (row.type === "lang" && !row.stream) {
-      const res = buildLangStream(row.content, row.size, false);
+      const addStar = starRows.has(row);
+      const res = buildLangStream(row.content, row.size, addStar);
       row.stream = res.stream;
       row.streamW = res.streamW;
       row.unitW = res.unitW;
